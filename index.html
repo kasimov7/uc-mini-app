@@ -135,4 +135,661 @@
             margin-bottom: 3px;
             color: #fff;
         }
-        .
+        .cat-card p {
+            font-size: 11.5px;
+            color: var(--hint);
+        }
+
+        /* Order Page */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 9px 15px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            cursor: pointer;
+        }
+        .input-group {
+            margin-bottom: 16px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 12.5px;
+            color: var(--hint);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 13px 14px;
+            border-radius: 14px;
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+        }
+        .input-group input:focus {
+            border-color: var(--neon-purple);
+        }
+
+        .pack-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .pack {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            padding: 14px 10px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .pack.selected {
+            border-color: var(--neon-blue);
+            background: rgba(56, 189, 248, 0.16);
+        }
+        .pack .p-title { font-size: 14.5px; font-weight: 800; color: #fff; }
+        .pack .p-sub { font-size: 11px; color: #6ee7b7; margin: 3px 0 6px; }
+        .pack .p-price { font-size: 13px; color: var(--neon-blue); font-weight: 700; }
+
+        .btn-grad {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 16px;
+            background: var(--grad);
+            color: #fff;
+            font-size: 15.5px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(139, 92, 246, 0.35);
+        }
+        .btn-grad:disabled {
+            background: #1e293b;
+            color: #64748b;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        /* History & Profile */
+        .list-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .list-card h4 { font-size: 14px; font-weight: 700; }
+        .list-card p { font-size: 12px; color: var(--hint); margin-top: 3px; }
+        .status-ok {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--green);
+            background: rgba(16, 185, 129, 0.15);
+            padding: 4px 8px;
+            border-radius: 8px;
+        }
+        .profile-head {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        .avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--grad);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 800;
+        }
+        .saved-card {
+            background: linear-gradient(135deg, #1e293b, #312e81);
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .del-btn {
+            background: rgba(239, 68, 68, 0.25);
+            color: #fca5a5;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        /* Payment Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            align-items: flex-end;
+            z-index: 999;
+        }
+        .modal-overlay.open {
+            display: flex;
+        }
+        .modal-sheet {
+            width: 100%;
+            background: #111426;
+            border-top: 1px solid var(--border);
+            border-radius: 24px 24px 0 0;
+            padding: 20px 16px 26px;
+        }
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .close-x {
+            background: rgba(255,255,255,0.12);
+            border: none;
+            color: #fff;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--hint);
+            margin-bottom: 16px;
+        }
+
+        /* Fixed Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: #0d0f21;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 500;
+        }
+        .nav-item {
+            flex: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            color: var(--hint);
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .nav-item.active {
+            color: var(--neon-blue);
+        }
+        .nav-item .n-icon {
+            font-size: 20px;
+        }
+        .empty {
+            text-align: center;
+            color: var(--hint);
+            padding: 30px 10px;
+            font-size: 13.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-banner">
+        <div class="banner-title">⚡ KASIMOV STORE</div>
+        <div class="banner-sub">PUBG UC • Telegram Stars • Premium & Gifts</div>
+        <span class="banner-badge">● 24/7 Avtomatik yetkazish</span>
+    </div>
+
+    <div class="container">
+        <!-- HOME -->
+        <div id="page-home" class="page active">
+            <div class="section-label">Xizmatni tanlang</div>
+            <div class="cat-grid">
+                <div class="cat-card" data-cat="pubg">
+                    <div class="cat-logo logo-pubg">
+                        <!-- PUBG Mobile Style Helmet/Crosshair SVG -->
+                        <svg width="42" height="42" viewBox="0 0 64 64" fill="none">
+                            <path d="M12 36C12 21 20 12 32 12C44 12 52 21 52 36V44C52 47 49 50 46 50H18C15 50 12 47 12 44V36Z" fill="#18181b" stroke="#fef3c7" stroke-width="3"/>
+                            <rect x="18" y="28" width="28" height="10" rx="3" fill="#f59e0b"/>
+                            <path d="M22 33H42" stroke="#18181b" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+                    <h3>PUBG UC</h3>
+                    <p>UC & Royale Pass</p>
+                </div>
+
+                <div class="cat-card" data-cat="stars">
+                    <div class="cat-logo logo-stars">
+                        <!-- Telegram Star SVG -->
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="#fff">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                    <h3>TG Stars</h3>
+                    <p>Tezkor yulduzlar</p>
+                </div>
+
+                <div class="cat-card" data-cat="premium">
+                    <div class="cat-logo logo-prem">
+                        <!-- Telegram Premium Star SVG -->
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2.5L14.9 8.6L21.5 9.5L16.7 14.1L17.9 20.7L12 17.5L6.1 20.7L7.3 14.1L2.5 9.5L9.1 8.6L12 2.5Z" fill="#fff"/>
+                            <path d="M12 6L13.5 9.5L17 10L14.5 12.5L15 16L12 14.2L9 16L9.5 12.5L7 10L10.5 9.5L12 6Z" fill="#a855f7"/>
+                        </svg>
+                    </div>
+                    <h3>TG Premium</h3>
+                    <p>3, 6 va 12 oy</p>
+                </div>
+
+                <div class="cat-card" data-cat="gift">
+                    <div class="cat-logo logo-gift">
+                        <!-- Gift SVG -->
+                        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                            <rect x="2" y="7" width="20" height="5"></rect>
+                            <line x1="12" y1="22" x2="12" y2="7"></line>
+                            <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                            <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+                        </svg>
+                    </div>
+                    <h3>TG Gifts</h3>
+                    <p>Sovg'a paketlar</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ORDER -->
+        <div id="page-order" class="page">
+            <button class="back-btn" id="backHomeBtn">← Orqaga</button>
+            <div class="section-label" id="catTitle">Paketlar</div>
+
+            <div class="input-group">
+                <label id="targetLabel">PUBG Mobile ID:</label>
+                <input type="text" id="targetInput" placeholder="Masalan: 5123456789">
+            </div>
+
+            <div class="pack-grid" id="packGrid"></div>
+
+            <button class="btn-grad" id="openPayBtn" disabled>Paketni tanlang</button>
+        </div>
+
+        <!-- HISTORY -->
+        <div id="page-history" class="page">
+            <div class="section-label">Buyurtmalar tarixi</div>
+            <div id="historyList"></div>
+        </div>
+
+        <!-- PROFILE -->
+        <div id="page-profile" class="page">
+            <div class="profile-head">
+                <div class="avatar" id="userAvatar">K</div>
+                <div>
+                    <h3 id="userName">Foydalanuvchi</h3>
+                    <p style="font-size: 12px; color: var(--hint);" id="userUsername">@telegram</p>
+                </div>
+            </div>
+
+            <div class="section-label">Saqlangan kartalar (Uzcard / Humo / Visa)</div>
+            <div id="savedCardsList"></div>
+
+            <div class="input-group" style="margin-top: 14px;">
+                <label>Yangi karta qo'shish (oxirgi 4 raqam saqlanadi):</label>
+                <input type="text" id="newCardInput" placeholder="8600 1234 5678 9012" maxlength="19">
+            </div>
+            <button class="btn-grad" id="saveCardProfileBtn">+ Kartani saqlash</button>
+        </div>
+    </div>
+
+    <!-- PAYMENT MODAL -->
+    <div class="modal-overlay" id="payModal">
+        <div class="modal-sheet">
+            <div class="modal-head">
+                <h3>💳 To'lovni tasdiqlash</h3>
+                <button class="close-x" id="closeModalBtn">✕</button>
+            </div>
+            <p style="font-size: 13px; color: var(--hint); margin-bottom: 12px;" id="modalSummary"></p>
+
+            <div class="input-group">
+                <label>Karta raqami (Uzcard / Humo / Visa):</label>
+                <input type="text" id="cardNumber" placeholder="8600 1234 5678 9012" maxlength="19">
+            </div>
+            <div class="row-2">
+                <div class="input-group">
+                    <label>Amal qilish muddati:</label>
+                    <input type="text" id="cardExpiry" placeholder="08/28" maxlength="5">
+                </div>
+                <div class="input-group">
+                    <label>Karta turi:</label>
+                    <input type="text" value="Uzcard / Humo" readonly style="opacity:0.8;">
+                </div>
+            </div>
+            <label class="checkbox-row">
+                <input type="checkbox" id="saveCardCheck" checked>
+                Kartani kelgusi to'lovlar uchun saqlab qo'yish
+            </label>
+
+            <button class="btn-grad" id="confirmPayBtn">To'lash</button>
+        </div>
+    </div>
+
+    <!-- FIXED BOTTOM NAV -->
+    <div class="bottom-nav">
+        <div class="nav-item active" data-nav="home">
+            <span class="n-icon">🏠</span>
+            <span>Do'kon</span>
+        </div>
+        <div class="nav-item" data-nav="history">
+            <span class="n-icon">📜</span>
+            <span>Tarix</span>
+        </div>
+        <div class="nav-item" data-nav="profile">
+            <span class="n-icon">👤</span>
+            <span>Profil</span>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+            if (tg) {
+                tg.expand();
+                try { tg.setHeaderColor('#070812'); } catch (e) {}
+                try { tg.setBackgroundColor('#070812'); } catch (e) {}
+                const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
+                if (u) {
+                    document.getElementById('userName').innerText = u.first_name + (u.last_name ? ' ' + u.last_name : '');
+                    document.getElementById('userUsername').innerText = u.username ? '@' + u.username : 'ID: ' + u.id;
+                    document.getElementById('userAvatar').innerText = u.first_name.charAt(0).toUpperCase();
+                }
+            }
+
+            const catalog = {
+                pubg: {
+                    title: 'PUBG UC va Royale Pass',
+                    label: 'PUBG Mobile ID raqamingiz:',
+                    placeholder: 'Masalan: 5123456789',
+                    items: [
+                        { key: 'uc_60', name: '60 UC', sub: 'Tezkor', price: 12000 },
+                        { key: 'uc_325', name: '325 UC', sub: '300+25 bonus', price: 62000 },
+                        { key: 'uc_660', name: '660 UC', sub: '600+60 bonus', price: 122000 },
+                        { key: 'uc_1800', name: '1800 UC', sub: '1500+300 bonus', price: 310000 },
+                        { key: 'uc_3850', name: '3850 UC', sub: '3000+850 bonus', price: 615000 },
+                        { key: 'uc_8100', name: '8100 UC', sub: '6000+2100 bonus', price: 1220000 },
+                        { key: 'rp_normal', name: 'Royale Pass', sub: 'Oddiy (360 UC)', price: 62000 },
+                        { key: 'rp_elite', name: 'Elite Pass+', sub: 'To\'liq paket', price: 168000 }
+                    ]
+                },
+                stars: {
+                    title: 'Telegram Stars Paketlari',
+                    label: 'Telegram @username ingiz:',
+                    placeholder: 'Masalan: @username',
+                    items: [
+                        { key: 'stars_50', name: '50 Stars', sub: 'Minimal', price: 13000 },
+                        { key: 'stars_100', name: '100 Stars', sub: 'XIT paket', price: 25000 },
+                        { key: 'stars_250', name: '250 Stars', sub: 'Sovg\'aga', price: 60000 },
+                        { key: 'stars_500', name: '500 Stars', sub: 'Chegirmada', price: 118000 },
+                        { key: 'stars_1000', name: '1000 Stars', sub: 'VIP paket', price: 230000 },
+                        { key: 'stars_2500', name: '2500 Stars', sub: 'Katta zaxira', price: 565000 }
+                    ]
+                },
+                premium: {
+                    title: 'Telegram Premium (Gift)',
+                    label: 'Telegram @username ingiz:',
+                    placeholder: 'Masalan: @username',
+                    items: [
+                        { key: 'prem_3', name: 'Premium 3 oy', sub: '3 oylik obuna', price: 165000 },
+                        { key: 'prem_6', name: 'Premium 6 oy', sub: '6 oylik obuna', price: 235000 },
+                        { key: 'prem_12', name: 'Premium 12 oy', sub: 'Eng foydali', price: 410000 }
+                    ]
+                },
+                gift: {
+                    title: 'Telegram Sovg\'alar (Gifts)',
+                    label: 'Telegram @username ingiz:',
+                    placeholder: 'Masalan: @username',
+                    items: [
+                        { key: 'gift_bear', name: '🧸 Ayiqcha Gift', sub: '15 Stars', price: 5000 },
+                        { key: 'gift_rose', name: '🌹 Atirgul Gift', sub: '25 Stars', price: 8000 },
+                        { key: 'gift_cake', name: '🎂 Tort Gift', sub: '50 Stars', price: 15000 },
+                        { key: 'gift_ring', name: '💍 Uzuk Gift', sub: '100 Stars', price: 28000 }
+                    ]
+                }
+            };
+
+            let selectedItem = null;
+
+            function goNav(page) {
+                document.querySelectorAll('.page').forEach(function (p) { p.classList.remove('active'); });
+                document.getElementById('page-' + page).classList.add('active');
+                document.querySelectorAll('.nav-item').forEach(function (n) { n.classList.remove('active'); });
+                const navEl = document.querySelector('.nav-item[data-nav="' + page + '"]');
+                if (navEl) navEl.classList.add('active');
+                if (page === 'history') renderHistory();
+                if (page === 'profile') renderCards();
+            }
+
+            function openCategory(catKey) {
+                const cat = catalog[catKey];
+                selectedItem = null;
+                document.getElementById('catTitle').innerText = cat.title;
+                document.getElementById('targetLabel').innerText = cat.label;
+                const input = document.getElementById('targetInput');
+                input.placeholder = cat.placeholder;
+                input.value = '';
+
+                const grid = document.getElementById('packGrid');
+                grid.innerHTML = '';
+                cat.items.forEach(function (item) {
+                    const div = document.createElement('div');
+                    div.className = 'pack';
+                    div.innerHTML =
+                        '<div class="p-title">' + item.name + '</div>' +
+                        '<div class="p-sub">' + item.sub + '</div>' +
+                        '<div class="p-price">' + item.price.toLocaleString('uz-UZ') + " so'm</div>";
+                    div.addEventListener('click', function () {
+                        document.querySelectorAll('.pack').forEach(function (p) { p.classList.remove('selected'); });
+                        div.classList.add('selected');
+                        selectedItem = item;
+                        updatePayBtn();
+                    });
+                    grid.appendChild(div);
+                });
+
+                document.querySelectorAll('.page').forEach(function (p) { p.classList.remove('active'); });
+                document.getElementById('page-order').classList.add('active');
+                updatePayBtn();
+            }
+
+            function updatePayBtn() {
+                const val = document.getElementById('targetInput').value.trim();
+                const btn = document.getElementById('openPayBtn');
+                if (selectedItem && val.length >= 3) {
+                    btn.disabled = false;
+                    btn.innerText = "To'lash • " + selectedItem.price.toLocaleString('uz-UZ') + " so'm";
+                } else if (selectedItem) {
+                    btn.disabled = true;
+                    btn.innerText = 'ID yoki @username kiriting';
+                } else {
+                    btn.disabled = true;
+                    btn.innerText = 'Paketni tanlang';
+                }
+            }
+
+            function renderCards() {
+                const box = document.getElementById('savedCardsList');
+                const cards = JSON.parse(localStorage.getItem('saved_cards') || '[]');
+                if (!cards.length) {
+                    box.innerHTML = '<div class="empty">Hozircha saqlangan kartalar yo\'q</div>';
+                    return;
+                }
+                box.innerHTML = '';
+                cards.forEach(function (c) {
+                    const row = document.createElement('div');
+                    row.className = 'saved-card';
+                    row.innerHTML =
+                        '<div>' +
+                        '<div style="font-size:12px; color:#c4b5fd;">Uzcard / Humo / Visa</div>' +
+                        '<div style="font-size:16px; font-weight:800; letter-spacing:1.5px; margin-top:2px;">•••• •••• •••• ' + c + '</div>' +
+                        '</div>';
+                    const del = document.createElement('button');
+                    del.className = 'del-btn';
+                    del.innerText = "O'chirish";
+                    del.addEventListener('click', function () {
+                        let list = JSON.parse(localStorage.getItem('saved_cards') || '[]');
+                        list = list.filter(function (x) { return x !== c; });
+                        localStorage.setItem('saved_cards', JSON.stringify(list));
+                        renderCards();
+                    });
+                    row.appendChild(del);
+                    box.appendChild(row);
+                });
+            }
+
+            function renderHistory() {
+                const box = document.getElementById('historyList');
+                const hist = JSON.parse(localStorage.getItem('order_history') || '[]');
+                if (!hist.length) {
+                    box.innerHTML = '<div class="empty">Hali buyurtmalar mavjud emas</div>';
+                    return;
+                }
+                box.innerHTML = hist.map(function (h) {
+                    return '<div class="list-card">' +
+                        '<div><h4>' + h.name + '</h4><p>' + h.target + ' • ' + h.date + ' • ' + h.card + '</p></div>' +
+                        '<div style="text-align:right;"><div style="font-size:13px; font-weight:700; margin-bottom:4px;">' +
+                        h.price.toLocaleString('uz-UZ') + ' so\'m</div><span class="status-ok">Yuborildi</span></div></div>';
+                }).join('');
+            }
+
+            function saveCard(last4) {
+                let cards = JSON.parse(localStorage.getItem('saved_cards') || '[]');
+                if (cards.indexOf(last4) === -1) {
+                    cards.push(last4);
+                    localStorage.setItem('saved_cards', JSON.stringify(cards));
+                }
+            }
+
+            // Event Listeners
+            document.querySelectorAll('.cat-card').forEach(function (card) {
+                card.addEventListener('click', function () {
+                    openCategory(card.getAttribute('data-cat'));
+                });
+            });
+
+            document.querySelectorAll('.nav-item').forEach(function (item) {
+                item.addEventListener('click', function () {
+                    goNav(item.getAttribute('data-nav'));
+                });
+            });
+
+            document.getElementById('backHomeBtn').addEventListener('click', function () {
+                goNav('home');
+            });
+
+            document.getElementById('targetInput').addEventListener('input', updatePayBtn);
+
+            document.getElementById('openPayBtn').addEventListener('click', function () {
+                const target = document.getElementById('targetInput').value.trim();
+                document.getElementById('modalSummary').innerText =
+                    selectedItem.name + ' → ' + target + ' | Jami: ' + selectedItem.price.toLocaleString('uz-UZ') + " so'm";
+                document.getElementById('payModal').classList.add('open');
+            });
+
+            document.getElementById('closeModalBtn').addEventListener('click', function () {
+                document.getElementById('payModal').classList.remove('open');
+            });
+
+            document.getElementById('saveCardProfileBtn').addEventListener('click', function () {
+                const raw = document.getElementById('newCardInput').value.replace(/\D/g, '');
+                if (raw.length < 12) {
+                    alert("Kamida 12 ta raqam kiriting!");
+                    return;
+                }
+                saveCard(raw.slice(-4));
+                document.getElementById('newCardInput').value = '';
+                renderCards();
+            });
+
+            document.getElementById('confirmPayBtn').addEventListener('click', function () {
+                const cardRaw = document.getElementById('cardNumber').value.replace(/\D/g, '');
+                if (cardRaw.length < 12) {
+                    alert("Iltimos, to'g'ri karta raqamini kiriting!");
+                    return;
+                }
+                const last4 = cardRaw.slice(-4);
+                const target = document.getElementById('targetInput').value.trim();
+
+                if (document.getElementById('saveCardCheck').checked) {
+                    saveCard(last4);
+                }
+
+                const hist = JSON.parse(localStorage.getItem('order_history') || '[]');
+                hist.unshift({
+                    name: selectedItem.name,
+                    target: target,
+                    price: selectedItem.price,
+                    date: new Date().toLocaleDateString('uz-UZ'),
+                    card: '•••• ' + last4
+                });
+                localStorage.setItem('order_history', JSON.stringify(hist));
+
+                document.getElementById('payModal').classList.remove('open');
+
+                if (tg) {
+                    tg.sendData(JSON.stringify({
+                        product_key: selectedItem.key,
+                        product_name: selectedItem.name,
+                        price: selectedItem.price,
+                        target_id: target,
+                        card_last4: last4
+                    }));
+                } else {
+                    alert('Buyurtma yuborildi! (Tarix bo\'limida ko\'rishingiz mumkin)');
+                    goNav('history');
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
