@@ -2,224 +2,410 @@
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UC & Stars Pro Do'kon</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KASIMOV UC & Stars Store</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         :root {
-            --bg: var(--tg-theme-bg-color, #0f172a);
-            --card: var(--tg-theme-secondary-bg-color, #1e293b);
-            --text: var(--tg-theme-text-color, #f8fafc);
-            --hint: var(--tg-theme-hint-color, #94a3b8);
+            --bg: #0b0e14;
+            --card: #151a25;
+            --card-hover: #1c2333;
+            --text: #f8fafc;
+            --hint: #94a3b8;
             --accent: #f59e0b;
-            --accent-glow: rgba(245, 158, 11, 0.25);
+            --accent-2: #fbbf24;
+            --accent-glow: rgba(245, 158, 11, 0.2);
+            --border: #262f42;
+            --green: #10b981;
+            --red: #ef4444;
+            --blue: #3b82f6;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             background: var(--bg);
             color: var(--text);
-            padding: 16px;
-            padding-bottom: 90px;
+            padding: 14px;
+            padding-bottom: 100px;
+            min-height: 100vh;
         }
-        .header {
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            border: 1px solid #334155;
-            border-radius: 16px;
-            padding: 16px;
-            text-align: center;
-            margin-bottom: 16px;
-        }
-        .header h1 { font-size: 20px; margin-bottom: 4px; }
-        .header p { font-size: 12px; color: var(--hint); }
 
-        .tabs {
+        /* Header Banner */
+        .hero {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 60%, #271b07 100%);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 16px;
             display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+        .hero-left h1 {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            background: linear-gradient(90deg, #fff, var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-left p {
+            font-size: 12px;
+            color: var(--hint);
+            margin-top: 4px;
+        }
+        .status-pill {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--green);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 99px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+        .dot {
+            width: 7px;
+            height: 7px;
+            background: var(--green);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--green);
+        }
+
+        /* Category Tabs */
+        .tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
             background: var(--card);
-            border-radius: 12px;
-            padding: 4px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 5px;
             margin-bottom: 16px;
         }
         .tab {
-            flex: 1;
             text-align: center;
-            padding: 10px;
-            border-radius: 9px;
-            font-size: 14px;
-            font-weight: 600;
+            padding: 10px 4px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 700;
             cursor: pointer;
             color: var(--hint);
-            transition: 0.2s;
+            transition: all 0.2s ease;
         }
         .tab.active {
-            background: var(--accent);
+            background: linear-gradient(135deg, var(--accent), #d97706);
             color: #000;
+            box-shadow: 0 4px 12px var(--accent-glow);
         }
 
+        /* Input Field */
         .input-box {
             margin-bottom: 16px;
         }
         .input-box label {
-            display: block;
-            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 12.5px;
+            font-weight: 600;
             color: var(--hint);
-            margin-bottom: 6px;
+            margin-bottom: 7px;
         }
         .input-box input {
             width: 100%;
-            padding: 13px 14px;
-            border-radius: 12px;
-            border: 1.5px solid #334155;
+            padding: 13px 15px;
+            border-radius: 13px;
+            border: 1.5px solid var(--border);
             background: var(--card);
             color: var(--text);
             font-size: 15px;
+            font-weight: 500;
             outline: none;
             transition: 0.2s;
         }
         .input-box input:focus {
             border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
         }
 
+        /* Section Title */
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--hint);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 10px;
+        }
+
+        /* Product Grid */
         .grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 12px;
+            gap: 11px;
         }
         .hidden { display: none !important; }
 
         .card {
             position: relative;
             background: var(--card);
-            border: 2px solid transparent;
-            border-radius: 14px;
-            padding: 16px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 15px;
+            padding: 15px 10px 13px;
             text-align: center;
             cursor: pointer;
-            transition: 0.2s;
+            transition: all 0.2s ease;
         }
+        .card:active { transform: scale(0.97); }
         .card.selected {
             border-color: var(--accent);
-            background: var(--accent-glow);
-            transform: translateY(-2px);
+            background: linear-gradient(180deg, rgba(245, 158, 11, 0.16) 0%, var(--card) 100%);
+            box-shadow: 0 0 18px var(--accent-glow);
         }
         .badge {
             position: absolute;
             top: -8px;
             right: 8px;
-            background: #ef4444;
-            color: #fff;
-            font-size: 10px;
-            font-weight: bold;
+            font-size: 9.5px;
+            font-weight: 800;
             padding: 2px 7px;
             border-radius: 99px;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
         }
-        .card .icon { font-size: 30px; margin-bottom: 6px; }
-        .card .title { font-size: 15px; font-weight: 700; }
-        .card .price { font-size: 13px; color: var(--accent); font-weight: 600; margin-top: 4px; }
+        .badge.hot { background: var(--red); color: #fff; }
+        .badge.top { background: var(--blue); color: #fff; }
+        .badge.save { background: var(--green); color: #052e16; }
 
+        .card .icon { font-size: 28px; margin-bottom: 6px; }
+        .card .title { font-size: 14.5px; font-weight: 800; color: #fff; }
+        .card .bonus { font-size: 11px; color: var(--green); font-weight: 600; margin-top: 2px; min-height: 14px; }
+        .card .price {
+            font-size: 13.5px;
+            color: var(--accent-2);
+            font-weight: 700;
+            margin-top: 6px;
+            background: rgba(245, 158, 11, 0.1);
+            padding: 4px 8px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+        .card .old-price {
+            font-size: 10.5px;
+            color: var(--hint);
+            text-decoration: line-through;
+            display: block;
+            margin-top: 3px;
+        }
+
+        /* Sticky Footer */
         .footer {
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
-            padding: 12px 16px;
-            background: var(--bg);
-            border-top: 1px solid #1e293b;
+            padding: 12px 14px 16px;
+            background: rgba(11, 14, 20, 0.94);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border);
         }
         .btn {
             width: 100%;
             padding: 15px;
             border: none;
             border-radius: 14px;
-            background: var(--accent);
+            background: linear-gradient(135deg, var(--accent-2), #d97706);
             color: #000;
-            font-size: 16px;
+            font-size: 15.5px;
             font-weight: 800;
             cursor: pointer;
-            transition: 0.2s;
+            transition: all 0.2s;
+            box-shadow: 0 6px 20px var(--accent-glow);
         }
         .btn:disabled {
-            background: #334155;
+            background: #1e293b;
             color: #64748b;
+            box-shadow: none;
             cursor: not-allowed;
         }
     </style>
 </head>
 <body>
 
-    <div class="header">
-        <h1>⚡ Tezkor UC & Stars Do'kon</h1>
-        <p>Avtomatik yetkazib berish • 24/7 ishlaydi</p>
+    <div class="hero">
+        <div class="hero-left">
+            <h1>⚡ KASIMOV STORE</h1>
+            <p>Tezkor UC, Stars va Premium do'koni</p>
+        </div>
+        <div class="status-pill">
+            <span class="dot"></span> 24/7
+        </div>
     </div>
 
     <div class="tabs">
         <div class="tab active" onclick="switchTab('pubg', this)">🎮 PUBG UC</div>
         <div class="tab" onclick="switchTab('stars', this)">⭐ TG Stars</div>
+        <div class="tab" onclick="switchTab('special', this)">👑 Premium</div>
     </div>
 
     <div class="input-box">
-        <label id="inputLabel" for="targetId">PUBG Mobile ID raqamingiz:</label>
+        <label for="targetId">
+            <span id="inputLabel">PUBG Mobile ID raqamingiz:</span>
+            <span id="inputHint" style="color: var(--accent);">Faqat ID</span>
+        </label>
         <input type="text" id="targetId" placeholder="Masalan: 5123456789">
     </div>
 
-    <!-- PUBG UC Bo'limi -->
+    <div class="section-title" id="sectionTitle">PUBG UC Paketlari</div>
+
+    <!-- 1. PUBG UC Bo'limi -->
     <div id="pubgGrid" class="grid">
         <div class="card" onclick="selectItem(this, 'uc_60', '60 UC', 12000, 0.95)">
             <div class="icon">💵</div>
             <div class="title">60 UC</div>
+            <div class="bonus">Tezkor tushadi</div>
             <div class="price">12 000 so'm</div>
         </div>
         <div class="card" onclick="selectItem(this, 'uc_325', '325 UC', 62000, 4.90)">
-            <div class="badge">XIT</div>
+            <div class="badge hot">XIT</div>
             <div class="icon">💰</div>
             <div class="title">325 UC</div>
+            <div class="bonus">300 + 25 Bonus</div>
             <div class="price">62 000 so'm</div>
+            <span class="old-price">68 000 so'm</span>
         </div>
         <div class="card" onclick="selectItem(this, 'uc_660', '660 UC', 122000, 9.50)">
+            <div class="badge top">TOP</div>
             <div class="icon">💎</div>
             <div class="title">660 UC</div>
+            <div class="bonus">600 + 60 Bonus</div>
             <div class="price">122 000 so'm</div>
+            <span class="old-price">135 000 so'm</span>
         </div>
         <div class="card" onclick="selectItem(this, 'uc_1800', '1800 UC', 310000, 24.00)">
-            <div class="badge">FOYDA</div>
-            <div class="icon">👑</div>
+            <div class="badge save">FOYDA</div>
+            <div class="icon">🔥</div>
             <div class="title">1800 UC</div>
+            <div class="bonus">1500 + 300 Bonus</div>
             <div class="price">310 000 so'm</div>
+        </div>
+        <div class="card" onclick="selectItem(this, 'uc_3850', '3850 UC', 615000, 47.50)">
+            <div class="icon">🏆</div>
+            <div class="title">3850 UC</div>
+            <div class="bonus">3000 + 850 Bonus</div>
+            <div class="price">615 000 so'm</div>
+        </div>
+        <div class="card" onclick="selectItem(this, 'uc_8100', '8100 UC', 1220000, 94.00)">
+            <div class="badge save">MAX</div>
+            <div class="icon">👑</div>
+            <div class="title">8100 UC</div>
+            <div class="bonus">6000 + 2100 Bonus</div>
+            <div class="price">1 220 000 so'm</div>
+            <span class="old-price">1 300 000 so'm</span>
         </div>
     </div>
 
-    <!-- Telegram Stars Bo'limi -->
+    <!-- 2. Telegram Stars Bo'limi -->
     <div id="starsGrid" class="grid hidden">
         <div class="card" onclick="selectItem(this, 'stars_50', '50 Stars', 13000, 1.00)">
             <div class="icon">⭐</div>
             <div class="title">50 Stars</div>
+            <div class="bonus">Kichik paket</div>
             <div class="price">13 000 so'm</div>
         </div>
         <div class="card" onclick="selectItem(this, 'stars_100', '100 Stars', 25000, 1.95)">
-            <div class="badge">XIT</div>
+            <div class="badge hot">XIT</div>
             <div class="icon">🌟</div>
             <div class="title">100 Stars</div>
+            <div class="bonus">Eng ko'p sotiladi</div>
             <div class="price">25 000 so'm</div>
+            <span class="old-price">28 000 so'm</span>
         </div>
         <div class="card" onclick="selectItem(this, 'stars_250', '250 Stars', 60000, 4.70)">
             <div class="icon">✨</div>
             <div class="title">250 Stars</div>
+            <div class="bonus">Sovg'alar uchun</div>
             <div class="price">60 000 so'm</div>
         </div>
         <div class="card" onclick="selectItem(this, 'stars_500', '500 Stars', 118000, 9.20)">
+            <div class="badge top">TOP</div>
             <div class="icon">🚀</div>
             <div class="title">500 Stars</div>
+            <div class="bonus">Chegirmada</div>
             <div class="price">118 000 so'm</div>
+        </div>
+        <div class="card" onclick="selectItem(this, 'stars_1000', '1000 Stars', 230000, 18.00)">
+            <div class="badge save">FOYDA</div>
+            <div class="icon">💫</div>
+            <div class="title">1000 Stars</div>
+            <div class="bonus">VIP paket</div>
+            <div class="price">230 000 so'm</div>
+        </div>
+        <div class="card" onclick="selectItem(this, 'stars_2500', '2500 Stars', 565000, 44.00)">
+            <div class="icon">🌠</div>
+            <div class="title">2500 Stars</div>
+            <div class="bonus">Eng katta zaxira</div>
+            <div class="price">565 000 so'm</div>
+        </div>
+    </div>
+
+    <!-- 3. Premium & Maxsus Takliflar Bo'limi -->
+    <div id="specialGrid" class="grid hidden">
+        <div class="card" onclick="selectItem(this, 'prem_1', 'TG Premium (1 oy)', 48000, 3.70)">
+            <div class="icon">✈️</div>
+            <div class="title">TG Premium</div>
+            <div class="bonus">1 oylik obuna</div>
+            <div class="price">48 000 so'm</div>
+        </div>
+        <div class="card" onclick="selectItem(this, 'prem_3', 'TG Premium (3 oy)', 165000, 12.80)">
+            <div class="badge hot">XIT</div>
+            <div class="icon">💎</div>
+            <div class="title">TG Premium</div>
+            <div class="bonus">3 oylik obuna</div>
+            <div class="price">165 000 so'm</div>
+        </div>
+        <div class="card" onclick="selectItem(this, 'prem_6', 'TG Premium (6 oy)', 235000, 18.20)">
+            <div class="badge save">FOYDA</div>
+            <div class="icon">💠</div>
+            <div class="title">TG Premium</div>
+            <div class="bonus">6 oylik obuna</div>
+            <div class="price">235 000 so'm</div>
+        </div>
+        <div class="card" onclick="selectItem(this, 'prem_12', 'TG Premium (1 yil)', 410000, 31.80)">
+            <div class="badge top">MAX</div>
+            <div class="icon">👑</div>
+            <div class="title">TG Premium</div>
+            <div class="bonus">12 oylik obuna</div>
+            <div class="price">410 000 so'm</div>
+        </div>
+        <div class="card" onclick="selectItem(this, 'rp_normal', 'Royale Pass', 62000, 4.90)">
+            <div class="icon">🎟</div>
+            <div class="title">Royale Pass</div>
+            <div class="bonus">Oddiy (360 UC)</div>
+            <div class="price">62 000 so'm</div>
+        </div>
+        <div class="card" onclick="selectItem(this, 'rp_elite', 'Elite Pass Plus', 168000, 13.00)">
+            <div class="badge hot">PRO</div>
+            <div class="icon">🔥</div>
+            <div class="title">Elite Pass+</div>
+            <div class="bonus">To'liq paket</div>
+            <div class="price">168 000 so'm</div>
         </div>
     </div>
 
     <div class="footer">
-        <button class="btn" id="buyBtn" onclick="sendOrder()" disabled>Buyurtma berish</button>
+        <button class="btn" id="buyBtn" onclick="sendOrder()" disabled>Paketni tanlang</button>
     </div>
 
     <script>
         const tg = window.Telegram.WebApp;
         tg.expand();
+        tg.setHeaderColor('#0b0e14');
+        tg.setBackgroundColor('#0b0e14');
 
         let selectedProduct = null;
 
@@ -229,20 +415,33 @@
             document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
             selectedProduct = null;
 
+            const grids = ['pubgGrid', 'starsGrid', 'specialGrid'];
+            grids.forEach(id => document.getElementById(id).classList.add('hidden'));
+
             const label = document.getElementById('inputLabel');
+            const hint = document.getElementById('inputHint');
             const input = document.getElementById('targetId');
+            const sectionTitle = document.getElementById('sectionTitle');
             input.value = '';
 
             if (tabName === 'pubg') {
                 document.getElementById('pubgGrid').classList.remove('hidden');
-                document.getElementById('starsGrid').classList.add('hidden');
                 label.innerText = 'PUBG Mobile ID raqamingiz:';
+                hint.innerText = 'Faqat ID';
                 input.placeholder = 'Masalan: 5123456789';
-            } else {
-                document.getElementById('pubgGrid').classList.add('hidden');
+                sectionTitle.innerText = 'PUBG UC Paketlari';
+            } else if (tabName === 'stars') {
                 document.getElementById('starsGrid').classList.remove('hidden');
                 label.innerText = 'Telegram @username ingiz:';
+                hint.innerText = 'Parolsiz';
                 input.placeholder = 'Masalan: @username';
+                sectionTitle.innerText = 'Telegram Stars Paketlari';
+            } else {
+                document.getElementById('specialGrid').classList.remove('hidden');
+                label.innerText = 'PUBG ID yoki @username:';
+                hint.innerText = 'Premium / RP';
+                input.placeholder = 'Masalan: @username yoki 5123456789';
+                sectionTitle.innerText = 'Premium va Maxsus Takliflar';
             }
             checkReady();
         }
@@ -251,6 +450,7 @@
             document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
             element.classList.add('selected');
             selectedProduct = { key, name, price, usd };
+            if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
             checkReady();
         }
 
@@ -261,10 +461,13 @@
             const btn = document.getElementById('buyBtn');
             if (selectedProduct && idVal.length >= 3) {
                 btn.disabled = false;
-                btn.innerText = `To'lovga o'tish • ${selectedProduct.price.toLocaleString('uz-UZ')} so'm`;
+                btn.innerText = `Buyurtma berish • ${selectedProduct.price.toLocaleString('uz-UZ')} so'm`;
+            } else if (selectedProduct) {
+                btn.disabled = true;
+                btn.innerText = 'ID yoki @username kiriting';
             } else {
                 btn.disabled = true;
-                btn.innerText = 'Buyurtma berish';
+                btn.innerText = 'Paketni tanlang';
             }
         }
 
