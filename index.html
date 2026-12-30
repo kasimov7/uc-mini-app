@@ -3,484 +3,419 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>KASIMOV UC & Stars Store</title>
+    <title>KASIMOV • Neon Store</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         :root {
-            --bg: #0b0e14;
-            --card: #151a25;
-            --card-hover: #1c2333;
+            --bg: #070812;
+            --surface: rgba(20, 23, 45, 0.72);
+            --surface-solid: #121528;
+            --border: rgba(139, 92, 246, 0.25);
             --text: #f8fafc;
             --hint: #94a3b8;
-            --accent: #f59e0b;
-            --accent-2: #fbbf24;
-            --accent-glow: rgba(245, 158, 11, 0.2);
-            --border: #262f42;
+            --neon-blue: #38bdf8;
+            --neon-purple: #a855f7;
+            --neon-pink: #ec4899;
+            --grad: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
             --green: #10b981;
             --red: #ef4444;
-            --blue: #3b82f6;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             background: var(--bg);
             color: var(--text);
-            padding: 14px;
-            padding-bottom: 100px;
             min-height: 100vh;
+            padding-bottom: 86px;
+            overflow-x: hidden;
         }
 
-        /* Header Banner */
-        .hero {
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 60%, #271b07 100%);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 16px;
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        /* Background Glow Orbs */
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: -1;
+            opacity: 0.35;
         }
-        .hero-left h1 {
-            font-size: 19px;
+        body::before { background: #3b82f6; top: -80px; left: -80px; }
+        body::after { background: #a855f7; bottom: 40px; right: -80px; }
+
+        /* Top Animated Banner */
+        .top-banner {
+            margin: 14px 14px 16px;
+            padding: 18px 16px;
+            border-radius: 20px;
+            background: linear-gradient(120deg, #1e1b4b, #312e81, #4c1d95, #1e3a8a);
+            background-size: 300% 300%;
+            animation: gradientFlow 6s ease infinite;
+            border: 1px solid rgba(167, 139, 250, 0.35);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.28);
+            position: relative;
+            overflow: hidden;
+        }
+        .top-banner::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+            transform: rotate(25deg);
+            animation: shine 4s infinite;
+        }
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes shine {
+            0% { left: -60%; }
+            30%, 100% { left: 140%; }
+        }
+        .banner-title {
+            font-size: 20px;
             font-weight: 800;
             letter-spacing: 0.3px;
-            background: linear-gradient(90deg, #fff, var(--accent-2));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .hero-left p {
-            font-size: 12px;
-            color: var(--hint);
-            margin-top: 4px;
-        }
-        .status-pill {
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--green);
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            font-size: 11px;
-            font-weight: 700;
-            padding: 5px 10px;
-            border-radius: 99px;
             display: flex;
             align-items: center;
-            gap: 5px;
-            white-space: nowrap;
+            gap: 8px;
         }
-        .dot {
-            width: 7px;
-            height: 7px;
-            background: var(--green);
-            border-radius: 50%;
-            box-shadow: 0 0 8px var(--green);
-        }
-
-        /* Category Tabs */
-        .tabs {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 5px;
-            margin-bottom: 16px;
-        }
-        .tab {
-            text-align: center;
-            padding: 10px 4px;
-            border-radius: 10px;
+        .banner-sub {
             font-size: 12.5px;
+            color: rgba(255,255,255,0.8);
+            margin-top: 5px;
+        }
+        .banner-badge {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 11px;
             font-weight: 700;
-            cursor: pointer;
-            color: var(--hint);
-            transition: all 0.2s ease;
-        }
-        .tab.active {
-            background: linear-gradient(135deg, var(--accent), #d97706);
-            color: #000;
-            box-shadow: 0 4px 12px var(--accent-glow);
+            background: rgba(16, 185, 129, 0.22);
+            color: #6ee7b7;
+            border: 1px solid rgba(110, 231, 183, 0.4);
+            padding: 3px 10px;
+            border-radius: 99px;
         }
 
-        /* Input Field */
-        .input-box {
-            margin-bottom: 16px;
-        }
-        .input-box label {
-            display: flex;
-            justify-content: space-between;
-            font-size: 12.5px;
-            font-weight: 600;
-            color: var(--hint);
-            margin-bottom: 7px;
-        }
-        .input-box input {
-            width: 100%;
-            padding: 13px 15px;
-            border-radius: 13px;
-            border: 1.5px solid var(--border);
-            background: var(--card);
-            color: var(--text);
-            font-size: 15px;
-            font-weight: 500;
-            outline: none;
-            transition: 0.2s;
-        }
-        .input-box input:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px var(--accent-glow);
+        .container { padding: 0 14px; }
+        .page { display: none; animation: fadeIn 0.22s ease; }
+        .page.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Section Title */
-        .section-title {
+        .section-label {
             font-size: 13px;
             font-weight: 700;
             color: var(--hint);
             text-transform: uppercase;
             letter-spacing: 0.6px;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
-        /* Product Grid */
-        .grid {
+        /* Home Category Cards */
+        .cat-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 11px;
+            gap: 12px;
         }
-        .hidden { display: none !important; }
-
-        .card {
-            position: relative;
-            background: var(--card);
-            border: 1.5px solid var(--border);
-            border-radius: 15px;
-            padding: 15px 10px 13px;
+        .cat-card {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 20px 14px;
             text-align: center;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: 0.2s;
+            position: relative;
+            overflow: hidden;
         }
-        .card:active { transform: scale(0.97); }
-        .card.selected {
-            border-color: var(--accent);
-            background: linear-gradient(180deg, rgba(245, 158, 11, 0.16) 0%, var(--card) 100%);
-            box-shadow: 0 0 18px var(--accent-glow);
+        .cat-card:active { transform: scale(0.96); }
+        .cat-icon {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 12px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.35);
         }
-        .badge {
-            position: absolute;
-            top: -8px;
-            right: 8px;
-            font-size: 9.5px;
-            font-weight: 800;
-            padding: 2px 7px;
-            border-radius: 99px;
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
-        }
-        .badge.hot { background: var(--red); color: #fff; }
-        .badge.top { background: var(--blue); color: #fff; }
-        .badge.save { background: var(--green); color: #052e16; }
+        .ic-pubg { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+        .ic-stars { background: linear-gradient(135deg, #eab308, #f59e0b); }
+        .ic-prem { background: linear-gradient(135deg, #6366f1, #a855f7); }
+        .ic-gift { background: linear-gradient(135deg, #ec4899, #f43f5e); }
+        .cat-card h3 { font-size: 15px; font-weight: 800; margin-bottom: 3px; }
+        .cat-card p { font-size: 11.5px; color: var(--hint); }
 
-        .card .icon { font-size: 28px; margin-bottom: 6px; }
-        .card .title { font-size: 14.5px; font-weight: 800; color: #fff; }
-        .card .bonus { font-size: 11px; color: var(--green); font-weight: 600; margin-top: 2px; min-height: 14px; }
-        .card .price {
-            font-size: 13.5px;
-            color: var(--accent-2);
-            font-weight: 700;
-            margin-top: 6px;
-            background: rgba(245, 158, 11, 0.1);
-            padding: 4px 8px;
-            border-radius: 8px;
-            display: inline-block;
+        /* Product Selection Screen */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 14px;
+            cursor: pointer;
         }
-        .card .old-price {
-            font-size: 10.5px;
-            color: var(--hint);
-            text-decoration: line-through;
+        .input-group { margin-bottom: 16px; }
+        .input-group label {
             display: block;
-            margin-top: 3px;
+            font-size: 12.5px;
+            color: var(--hint);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 13px 14px;
+            border-radius: 14px;
+            border: 1.5px solid var(--border);
+            background: var(--surface-solid);
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+            transition: 0.2s;
+        }
+        .input-group input:focus {
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25);
         }
 
-        /* Sticky Footer */
-        .footer {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 12px 14px 16px;
-            background: rgba(11, 14, 20, 0.94);
-            backdrop-filter: blur(10px);
-            border-top: 1px solid var(--border);
+        .pack-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
         }
-        .btn {
+        .pack {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            padding: 14px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .pack.selected {
+            border-color: var(--neon-blue);
+            background: rgba(56, 189, 248, 0.14);
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+        }
+        .pack .p-title { font-size: 14.5px; font-weight: 800; }
+        .pack .p-sub { font-size: 11px; color: #6ee7b7; margin: 2px 0 6px; }
+        .pack .p-price { font-size: 13px; color: var(--neon-blue); font-weight: 700; }
+
+        .btn-grad {
             width: 100%;
             padding: 15px;
             border: none;
-            border-radius: 14px;
-            background: linear-gradient(135deg, var(--accent-2), #d97706);
-            color: #000;
+            border-radius: 16px;
+            background: var(--grad);
+            color: #fff;
             font-size: 15.5px;
             font-weight: 800;
             cursor: pointer;
-            transition: all 0.2s;
-            box-shadow: 0 6px 20px var(--accent-glow);
+            box-shadow: 0 8px 22px rgba(139, 92, 246, 0.35);
+            transition: 0.2s;
         }
-        .btn:disabled {
+        .btn-grad:disabled {
             background: #1e293b;
             color: #64748b;
             box-shadow: none;
             cursor: not-allowed;
         }
+
+        /* History & Profile Cards */
+        .list-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .list-card h4 { font-size: 14px; font-weight: 700; }
+        .list-card p { font-size: 12px; color: var(--hint); margin-top: 3px; }
+        .status-ok {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--green);
+            background: rgba(16, 185, 129, 0.15);
+            padding: 4px 8px;
+            border-radius: 8px;
+        }
+
+        .profile-head {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        .avatar {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: var(--grad);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 800;
+        }
+        .saved-card {
+            background: linear-gradient(135deg, #1e293b, #312e81);
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .del-btn {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        /* Payment Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: flex-end;
+            z-index: 100;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal-sheet {
+            width: 100%;
+            background: #111426;
+            border-top: 1px solid var(--border);
+            border-radius: 24px 24px 0 0;
+            padding: 20px 16px 26px;
+            animation: slideUp 0.25s ease;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .close-x {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--hint);
+            margin-bottom: 16px;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 68px;
+            background: rgba(11, 13, 28, 0.92);
+            backdrop-filter: blur(14px);
+            border-top: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            z-index: 50;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            color: var(--hint);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .nav-item.active { color: var(--neon-blue); }
+        .nav-item .n-icon { font-size: 20px; }
+        .empty { text-align: center; color: var(--hint); padding: 30px 10px; font-size: 13.5px; }
     </style>
 </head>
 <body>
 
-    <div class="hero">
-        <div class="hero-left">
-            <h1>⚡ KASIMOV STORE</h1>
-            <p>Tezkor UC, Stars va Premium do'koni</p>
-        </div>
-        <div class="status-pill">
-            <span class="dot"></span> 24/7
-        </div>
+    <!-- Animated Top Banner -->
+    <div class="top-banner">
+        <div class="banner-title">⚡ KASIMOV STORE</div>
+        <div class="banner-sub">PUBG UC • Telegram Stars • Premium & Gifts</div>
+        <span class="banner-badge">● 24/7 Avtomatik yetkazish</span>
     </div>
 
-    <div class="tabs">
-        <div class="tab active" onclick="switchTab('pubg', this)">🎮 PUBG UC</div>
-        <div class="tab" onclick="switchTab('stars', this)">⭐ TG Stars</div>
-        <div class="tab" onclick="switchTab('special', this)">👑 Premium</div>
-    </div>
+    <div class="container">
+        <!-- 1. HOME PAGE -->
+        <div id="page-home" class="page active">
+            <div class="section-label">Xizmatni tanlang</div>
+            <div class="cat-grid">
+                <div class="cat-card" onclick="openCategory('pubg')">
+                    <div class="cat-icon ic-pubg">🎮</div>
+                    <h3>PUBG UC</h3>
+                    <p>UC & Royale Pass</p>
+                </div>
+                <div class="cat-card" onclick="openCategory('stars')">
+                    <div class="cat-icon ic-stars">⭐</div>
+                    <h3>TG Stars</h3>
+                    <p>Tezkor yulduzlar</p>
+                </div>
+                <div class="cat-card" onclick="openCategory('premium')">
+                    <div class="cat-icon ic-prem">👑</div>
+                    <h3>TG Premium</h3>
+                    <p>3, 6 va 12 oy</p>
+                </div>
+                <div class="cat-card" onclick="openCategory('gift')">
+                    <div class="cat-icon ic-gift">🎁</div>
+                    <h3>TG Gifts</h3>
+                    <p>Sovg'a paketlar</p>
+                </div>
+            </div>
+        </div>
 
-    <div class="input-box">
-        <label for="targetId">
-            <span id="inputLabel">PUBG Mobile ID raqamingiz:</span>
-            <span id="inputHint" style="color: var(--accent);">Faqat ID</span>
-        </label>
-        <input type="text" id="targetId" placeholder="Masalan: 5123456789">
-    </div>
-
-    <div class="section-title" id="sectionTitle">PUBG UC Paketlari</div>
-
-    <!-- 1. PUBG UC Bo'limi -->
-    <div id="pubgGrid" class="grid">
-        <div class="card" onclick="selectItem(this, 'uc_60', '60 UC', 12000, 0.95)">
-            <div class="icon">💵</div>
-            <div class="title">60 UC</div>
-            <div class="bonus">Tezkor tushadi</div>
-            <div class="price">12 000 so'm</div>
-        </div>
-        <div class="card" onclick="selectItem(this, 'uc_325', '325 UC', 62000, 4.90)">
-            <div class="badge hot">XIT</div>
-            <div class="icon">💰</div>
-            <div class="title">325 UC</div>
-            <div class="bonus">300 + 25 Bonus</div>
-            <div class="price">62 000 so'm</div>
-            <span class="old-price">68 000 so'm</span>
-        </div>
-        <div class="card" onclick="selectItem(this, 'uc_660', '660 UC', 122000, 9.50)">
-            <div class="badge top">TOP</div>
-            <div class="icon">💎</div>
-            <div class="title">660 UC</div>
-            <div class="bonus">600 + 60 Bonus</div>
-            <div class="price">122 000 so'm</div>
-            <span class="old-price">135 000 so'm</span>
-        </div>
-        <div class="card" onclick="selectItem(this, 'uc_1800', '1800 UC', 310000, 24.00)">
-            <div class="badge save">FOYDA</div>
-            <div class="icon">🔥</div>
-            <div class="title">1800 UC</div>
-            <div class="bonus">1500 + 300 Bonus</div>
-            <div class="price">310 000 so'm</div>
-        </div>
-        <div class="card" onclick="selectItem(this, 'uc_3850', '3850 UC', 615000, 47.50)">
-            <div class="icon">🏆</div>
-            <div class="title">3850 UC</div>
-            <div class="bonus">3000 + 850 Bonus</div>
-            <div class="price">615 000 so'm</div>
-        </div>
-        <div class="card" onclick="selectItem(this, 'uc_8100', '8100 UC', 1220000, 94.00)">
-            <div class="badge save">MAX</div>
-            <div class="icon">👑</div>
-            <div class="title">8100 UC</div>
-            <div class="bonus">6000 + 2100 Bonus</div>
-            <div class="price">1 220 000 so'm</div>
-            <span class="old-price">1 300 000 so'm</span>
-        </div>
-    </div>
-
-    <!-- 2. Telegram Stars Bo'limi -->
-    <div id="starsGrid" class="grid hidden">
-        <div class="card" onclick="selectItem(this, 'stars_50', '50 Stars', 13000, 1.00)">
-            <div class="icon">⭐</div>
-            <div class="title">50 Stars</div>
-            <div class="bonus">Kichik paket</div>
-            <div class="price">13 000 so'm</div>
-        </div>
-        <div class="card" onclick="selectItem(this, 'stars_100', '100 Stars', 25000, 1.95)">
-            <div class="badge hot">XIT</div>
-            <div class="icon">🌟</div>
-            <div class="title">100 Stars</div>
-            <div class="bonus">Eng ko'p sotiladi</div>
-            <div class="price">25 000 so'm</div>
-            <span class="old-price">28 000 so'm</span>
-        </div>
-        <div class="card" onclick="selectItem(this, 'stars_250', '250 Stars', 60000, 4.70)">
-            <div class="icon">✨</div>
-            <div class="title">250 Stars</div>
-            <div class="bonus">Sovg'alar uchun</div>
-            <div class="price">60 000 so'm</div>
-        </div>
-        <div class="card" onclick="selectItem(this, 'stars_500', '500 Stars', 118000, 9.20)">
-            <div class="badge top">TOP</div>
-            <div class="icon">🚀</div>
-            <div class="title">500 Stars</div>
-            <div class="bonus">Chegirmada</div>
-            <div class="price">118 000 so'm</div>
-        </div>
-        <div class="card" onclick="selectItem(this, 'stars_1000', '1000 Stars', 230000, 18.00)">
-            <div class="badge save">FOYDA</div>
-            <div class="icon">💫</div>
-            <div class="title">1000 Stars</div>
-            <div class="bonus">VIP paket</div>
-            <div class="price">230 000 so'm</div>
-        </div>
-        <div class="card" onclick="selectItem(this, 'stars_2500', '2500 Stars', 565000, 44.00)">
-            <div class="icon">🌠</div>
-            <div class="title">2500 Stars</div>
-            <div class="bonus">Eng katta zaxira</div>
-            <div class="price">565 000 so'm</div>
-        </div>
-    </div>
-
-    <!-- 3. Premium & Maxsus Takliflar Bo'limi -->
-    <div id="specialGrid" class="grid hidden">
-        <div class="card" onclick="selectItem(this, 'prem_1', 'TG Premium (1 oy)', 48000, 3.70)">
-            <div class="icon">✈️</div>
-            <div class="title">TG Premium</div>
-            <div class="bonus">1 oylik obuna</div>
-            <div class="price">48 000 so'm</div>
-        </div>
-        <div class="card" onclick="selectItem(this, 'prem_3', 'TG Premium (3 oy)', 165000, 12.80)">
-            <div class="badge hot">XIT</div>
-            <div class="icon">💎</div>
-            <div class="title">TG Premium</div>
-            <div class="bonus">3 oylik obuna</div>
-            <div class="price">165 000 so'm</div>
-        </div>
-        <div class="card" onclick="selectItem(this, 'prem_6', 'TG Premium (6 oy)', 235000, 18.20)">
-            <div class="badge save">FOYDA</div>
-            <div class="icon">💠</div>
-            <div class="title">TG Premium</div>
-            <div class="bonus">6 oylik obuna</div>
-            <div class="price">235 000 so'm</div>
-        </div>
-        <div class="card" onclick="selectItem(this, 'prem_12', 'TG Premium (1 yil)', 410000, 31.80)">
-            <div class="badge top">MAX</div>
-            <div class="icon">👑</div>
-            <div class="title">TG Premium</div>
-            <div class="bonus">12 oylik obuna</div>
-            <div class="price">410 000 so'm</div>
-        </div>
-        <div class="card" onclick="selectItem(this, 'rp_normal', 'Royale Pass', 62000, 4.90)">
-            <div class="icon">🎟</div>
-            <div class="title">Royale Pass</div>
-            <div class="bonus">Oddiy (360 UC)</div>
-            <div class="price">62 000 so'm</div>
-        </div>
-        <div class="card" onclick="selectItem(this, 'rp_elite', 'Elite Pass Plus', 168000, 13.00)">
-            <div class="badge hot">PRO</div>
-            <div class="icon">🔥</div>
-            <div class="title">Elite Pass+</div>
-            <div class="bonus">To'liq paket</div>
-            <div class="price">168 000 so'm</div>
-        </div>
-    </div>
-
-    <div class="footer">
-        <button class="btn" id="buyBtn" onclick="sendOrder()" disabled>Paketni tanlang</button>
-    </div>
-
-    <script>
-        const tg = window.Telegram.WebApp;
-        tg.expand();
-        tg.setHeaderColor('#0b0e14');
-        tg.setBackgroundColor('#0b0e14');
-
-        let selectedProduct = null;
-
-        function switchTab(tabName, el) {
-            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            el.classList.add('active');
-            document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
-            selectedProduct = null;
-
-            const grids = ['pubgGrid', 'starsGrid', 'specialGrid'];
-            grids.forEach(id => document.getElementById(id).classList.add('hidden'));
-
-            const label = document.getElementById('inputLabel');
-            const hint = document.getElementById('inputHint');
-            const input = document.getElementById('targetId');
-            const sectionTitle = document.getElementById('sectionTitle');
-            input.value = '';
-
-            if (tabName === 'pubg') {
-                document.getElementById('pubgGrid').classList.remove('hidden');
-                label.innerText = 'PUBG Mobile ID raqamingiz:';
-                hint.innerText = 'Faqat ID';
-                input.placeholder = 'Masalan: 5123456789';
-                sectionTitle.innerText = 'PUBG UC Paketlari';
-            } else if (tabName === 'stars') {
-                document.getElementById('starsGrid').classList.remove('hidden');
-                label.innerText = 'Telegram @username ingiz:';
-                hint.innerText = 'Parolsiz';
-                input.placeholder = 'Masalan: @username';
-                sectionTitle.innerText = 'Telegram Stars Paketlari';
-            } else {
-                document.getElementById('specialGrid').classList.remove('hidden');
-                label.innerText = 'PUBG ID yoki @username:';
-                hint.innerText = 'Premium / RP';
-                input.placeholder = 'Masalan: @username yoki 5123456789';
-                sectionTitle.innerText = 'Premium va Maxsus Takliflar';
-            }
-            checkReady();
-        }
-
-        function selectItem(element, key, name, price, usd) {
-            document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
-            element.classList.add('selected');
-            selectedProduct = { key, name, price, usd };
-            if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
-            checkReady();
-        }
-
-        document.getElementById('targetId').addEventListener('input', checkReady);
-
-        function checkReady() {
-            const idVal = document.getElementById('targetId').value.trim();
-            const btn = document.getElementById('buyBtn');
-            if (selectedProduct && idVal.length >= 3) {
-                btn.disabled = false;
-                btn.innerText = `Buyurtma berish • ${selectedProduct.price.toLocaleString('uz-UZ')} so'm`;
-            } else if (selectedProduct) {
-                btn.disabled = true;
-                btn.innerText = 'ID yoki @username kiriting';
-            } else {
-                btn.disabled = true;
-                btn.innerText = 'Paketni tanlang';
-            }
-        }
-
-        function sendOrder() {
-            const targetId = document.getElementById('targetId').value.trim();
-            tg.sendData(JSON.stringify({
-                product_key: selectedProduct.key,
-                product_name: selectedProduct.name,
-                price: selectedProduct.price,
-                usd: selectedProduct.usd,
-                target_id: targetId
-            }));
-        }
-    </script>
-</body>
-</html>
+        <!--
