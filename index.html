@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUBG UC & Stars Do'kon</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--tg-theme-bg-color, #1a1a2e);
+            color: var(--tg-theme-text-color, #ffffff);
+            margin: 0;
+            padding: 16px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 16px;
+            font-size: 20px;
+        }
+        .input-group {
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 6px;
+            color: var(--tg-theme-hint-color, #aaa);
+        }
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #3a3a5c;
+            background: var(--tg-theme-secondary-bg-color, #16213e);
+            color: var(--tg-theme-text-color, #fff);
+            font-size: 15px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .card {
+            background: var(--tg-theme-secondary-bg-color, #16213e);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .card.selected {
+            border-color: var(--tg-theme-button-color, #f39c12);
+            background: rgba(243, 156, 18, 0.15);
+        }
+        .card .icon {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+        .card .title {
+            font-weight: bold;
+            font-size: 15px;
+        }
+        .card .price {
+            font-size: 13px;
+            color: var(--tg-theme-hint-color, #f39c12);
+            margin-top: 4px;
+        }
+        .btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 12px;
+            background: var(--tg-theme-button-color, #f39c12);
+            color: var(--tg-theme-button-text-color, #fff);
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>🎮 UC & Stars Do'kon</h2>
+
+    <div class="input-group">
+        <label for="targetId">PUBG ID yoki Telegram @username:</label>
+        <input type="text" id="targetId" placeholder="Masalan: 5123456789">
+    </div>
+
+    <div class="grid">
+        <div class="card" onclick="selectItem(this, 'uc_60', '60 UC', 12000)">
+            <div class="icon">💵</div>
+            <div class="title">60 UC</div>
+            <div class="price">12 000 so'm</div>
+        </div>
+        <div class="card" onclick="selectItem(this, 'uc_325', '325 UC', 62000)">
+            <div class="icon">💰</div>
+            <div class="title">325 UC</div>
+            <div class="price">62 000 so'm</div>
+        </div>
+        <div class="card" onclick="selectItem(this, 'stars_50', '50 Stars', 13000)">
+            <div class="icon">⭐</div>
+            <div class="title">50 Stars</div>
+            <div class="price">13 000 so'm</div>
+        </div>
+        <div class="card" onclick="selectItem(this, 'stars_100', '100 Stars', 25000)">
+            <div class="icon">🌟</div>
+            <div class="title">100 Stars</div>
+            <div class="price">25 000 so'm</div>
+        </div>
+    </div>
+
+    <button class="btn" id="buyBtn" onclick="sendOrder()" disabled>Buyurtma berish</button>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        let selectedProduct = null;
+
+        function selectItem(element, key, name, price) {
+            document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedProduct = { key, name, price };
+            checkReady();
+        }
+
+        document.getElementById('targetId').addEventListener('input', checkReady);
+
+        function checkReady() {
+            const idVal = document.getElementById('targetId').value.trim();
+            document.getElementById('buyBtn').disabled = !(selectedProduct && idVal.length >= 3);
+        }
+
+        function sendOrder() {
+            const targetId = document.getElementById('targetId').value.trim();
+            const data = {
+                product_key: selectedProduct.key,
+                product_name: selectedProduct.name,
+                price: selectedProduct.price,
+                target_id: targetId
+            };
+            tg.sendData(JSON.stringify(data));
+        }
+    </script>
+</body>
+</html>
