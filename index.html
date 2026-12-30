@@ -3,440 +3,670 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Seven Up — Mini App</title>
+<title>Kasimov UC — Mini App</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root {
---bg: #171826;
---card: #23253a;
---card-2: #2c2f49;
---text: #f3f4f8;
---muted: #9da2be;
---accent: #f6c927;
---accent-text: #16171d;
---border: rgba(255,255,255,0.08);
+  --bg: #141624;
+  --card: #212438;
+  --card-2: #2b2f49;
+  --text: #f4f5fa;
+  --muted: #9ea4c4;
+  --accent: #f6c927;
+  --accent-text: #16171d;
+  --border: rgba(255,255,255,0.09);
+  --ok: #2ecc71;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 body {
-margin: 0;
-padding: 0 0 84px 0;
-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-background: var(--bg);
-color: var(--text);
+  margin: 0;
+  padding: 0 0 88px 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
 }
 .container { max-width: 520px; margin: 0 auto; padding: 14px; }
 
 /* Top user bar */
 .user-bar {
-display: flex; align-items: center; gap: 10px;
-margin-bottom: 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-bottom: 12px;
 }
+.user-left { display: flex; align-items: center; gap: 10px; }
 .avatar {
-width: 34px; height: 34px; border-radius: 50%;
-background: #4b55d6; color: #fff; font-weight: 700;
-display: flex; align-items: center; justify-content: center;
-font-size: 15px;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, #4b55d6, #7c4dff);
+  color: #fff; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
 }
-.user-name { font-weight: 600; font-size: 15px; }
+.user-name { font-weight: 700; font-size: 15px; }
+.pill-status {
+  font-size: 11px; color: var(--ok);
+  background: rgba(46,204,113,0.14);
+  border: 1px solid rgba(46,204,113,0.35);
+  padding: 4px 9px; border-radius: 999px; font-weight: 600;
+}
 
 /* Balance card */
 .balance-card {
-background: var(--card);
-border: 1px solid var(--border);
-border-radius: 16px;
-padding: 14px 16px;
-display: flex; align-items: center; justify-content: space-between;
-margin-bottom: 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 13px 15px;
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px;
 }
-.balance-left { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+.balance-left { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
 .btn-yellow {
-background: var(--accent); color: var(--accent-text);
-border: none; border-radius: 10px; padding: 9px 14px;
-font-weight: 700; font-size: 13px; cursor: pointer;
+  background: var(--accent); color: var(--accent-text);
+  border: none; border-radius: 11px; padding: 10px 14px;
+  font-weight: 800; font-size: 13px; cursor: pointer;
 }
+.btn-yellow:active { transform: scale(0.98); }
 
 /* Hero banner */
 .hero {
-position: relative;
-border-radius: 18px;
-overflow: hidden;
-min-height: 195px;
-background: linear-gradient(135deg, #1d3b8b 0%, #271b4c 55%, #12131d 100%);
-border: 1px solid var(--border);
-display: flex; flex-direction: column; justify-content: space-between;
-padding: 16px;
-margin-bottom: 20px;
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: 205px;
+  background:
+    linear-gradient(180deg, rgba(16,18,32,0.35) 0%, rgba(16,18,32,0.92) 100%),
+    url("pppub.jfif") center / cover no-repeat;
+  border: 1px solid var(--border);
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 16px;
+  margin-bottom: 20px;
 }
 .hero-badge {
-align-self: flex-start;
-background: rgba(246, 201, 39, 0.18);
-color: var(--accent);
-border: 1px solid rgba(246, 201, 39, 0.4);
-padding: 4px 10px; border-radius: 999px;
-font-size: 11px; font-weight: 700; letter-spacing: 0.4px;
+  align-self: flex-start;
+  background: rgba(246, 201, 39, 0.2);
+  backdrop-filter: blur(6px);
+  color: var(--accent);
+  border: 1px solid rgba(246, 201, 39, 0.45);
+  padding: 5px 11px; border-radius: 999px;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.4px;
 }
 .hero-bottom {
-display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
 }
-.hero-title { font-size: 22px; font-weight: 800; line-height: 1.15; }
-.hero-sub { font-size: 12px; color: #d5daf5; margin-top: 4px; }
+.hero-title { font-size: 23px; font-weight: 900; line-height: 1.15; text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
+.hero-sub { font-size: 12px; color: #e2e6ff; margin-top: 4px; }
 
 /* Section title */
 .section-title {
-text-align: center;
-font-size: 13px;
-font-weight: 700;
-letter-spacing: 1px;
-color: var(--muted);
-margin: 8px 0 14px;
-text-transform: uppercase;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  color: var(--muted);
+  margin: 8px 0 14px;
+  text-transform: uppercase;
 }
 
 /* Games grid */
 .grid {
-display: grid;
-grid-template-columns: repeat(3, 1fr);
-gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 11px;
 }
 .game-card {
-background: var(--card);
-border: 1px solid var(--border);
-border-radius: 14px;
-padding: 10px;
-text-align: center;
-cursor: pointer;
-transition: transform 0.12s ease, border-color 0.12s ease;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease;
 }
+.game-card:hover { border-color: rgba(246,201,39,0.45); }
 .game-card:active { transform: scale(0.97); }
 .game-thumb {
-width: 100%; aspect-ratio: 1 / 1;
-border-radius: 12px;
-display: flex; align-items: center; justify-content: center;
-font-weight: 800; font-size: 18px; color: #fff;
-margin-bottom: 8px;
+  width: 100%; aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #10121e;
+  margin-bottom: 7px;
+  border: 1px solid rgba(255,255,255,0.06);
 }
-.game-name { font-size: 11px; font-weight: 700; letter-spacing: 0.3px; }
+.game-thumb img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.game-name { font-size: 11px; font-weight: 800; letter-spacing: 0.3px; }
+.game-curr { font-size: 10px; color: var(--accent); font-weight: 700; margin-top: 2px; }
 
 /* Pages */
 .page { display: none; }
 .page.active { display: block; }
 
 .panel {
-background: var(--card);
-border: 1px solid var(--border);
-border-radius: 16px;
-padding: 14px;
-margin-bottom: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 15px;
+  margin-bottom: 12px;
 }
-.panel h3 { margin: 0 0 10px; font-size: 15px; }
+.panel-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px;
+}
+.panel h3 { margin: 0; font-size: 15px; }
 .input {
-width: 100%;
-background: var(--bg);
-color: var(--text);
-border: 1px solid var(--border);
-border-radius: 10px;
-padding: 11px 12px;
-font-size: 14px;
-margin-bottom: 10px;
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 11px 12px;
+  font-size: 14px;
+  margin-bottom: 10px;
 }
+.quick-amounts {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  margin-bottom: 12px;
+}
+.chip {
+  background: var(--bg); color: var(--text);
+  border: 1px solid var(--border); border-radius: 9px;
+  padding: 8px 4px; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.chip:hover { border-color: var(--accent); }
+
 .packages {
-display: grid;
-grid-template-columns: repeat(2, 1fr);
-gap: 8px;
-margin-bottom: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
 }
 .pkg {
-background: var(--bg);
-border: 1px solid var(--border);
-border-radius: 12px;
-padding: 10px;
-cursor: pointer;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  cursor: pointer;
 }
 .pkg.active { border-color: var(--accent); background: var(--card-2); }
 .pkg-uc { font-weight: 800; font-size: 14px; }
-.pkg-price { font-size: 12px; color: var(--accent); margin-top: 3px; }
+.pkg-price { font-size: 12px; color: var(--accent); margin-top: 3px; font-weight: 700; }
 
 .history-item {
-display: flex; justify-content: space-between; align-items: center;
-padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 13px;
 }
 .history-item:last-child { border-bottom: none; }
+.history-thumb {
+  width: 40px; height: 40px; border-radius: 10px;
+  object-fit: cover; flex-shrink: 0;
+}
 .muted { color: var(--muted); font-size: 12px; }
+
+/* Profile banner */
+.profile-banner {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 14px; padding: 12px; margin-bottom: 10px;
+}
+.profile-banner img {
+  width: 52px; height: 52px; border-radius: 12px; object-fit: cover;
+}
 
 /* Bottom nav */
 .bottom-nav {
-position: fixed; left: 0; right: 0; bottom: 0;
-background: #1c1e30;
-border-top: 1px solid var(--border);
-display: grid; grid-template-columns: repeat(4, 1fr);
-padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
-z-index: 20;
+  position: fixed; left: 0; right: 0; bottom: 0;
+  background: #1a1d2f;
+  border-top: 1px solid var(--border);
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+  z-index: 20;
 }
 .nav-btn {
-background: none; border: none; color: var(--muted);
-display: flex; flex-direction: column; align-items: center; gap: 3px;
-font-size: 11px; font-weight: 600; cursor: pointer;
+  background: none; border: none; color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  font-size: 11px; font-weight: 700; cursor: pointer;
 }
 .nav-btn.active { color: var(--accent); }
 
 /* Modal */
 .modal-backdrop {
-position: fixed; inset: 0; background: rgba(0,0,0,0.65);
-display: none; align-items: flex-end; z-index: 50;
+  position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+  display: none; align-items: flex-end; z-index: 50;
 }
 .modal-backdrop.open { display: flex; }
 .modal {
-width: 100%; max-width: 520px; margin: 0 auto;
-background: var(--card); border-radius: 20px 20px 0 0;
-padding: 18px; border-top: 1px solid var(--border);
+  width: 100%; max-width: 520px; margin: 0 auto;
+  background: var(--card); border-radius: 20px 20px 0 0;
+  padding: 18px; border-top: 1px solid var(--border);
+}
+.modal-header {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+}
+.modal-thumb {
+  width: 48px; height: 48px; border-radius: 12px; object-fit: cover;
 }
 .row { display: flex; gap: 8px; }
 .btn-secondary {
-background: var(--card-2); color: var(--text);
-border: 1px solid var(--border); border-radius: 10px;
-padding: 10px 14px; font-weight: 600; cursor: pointer;
+  background: var(--card-2); color: var(--text);
+  border: 1px solid var(--border); border-radius: 11px;
+  padding: 10px 14px; font-weight: 700; cursor: pointer;
 }
+.btn-danger-sm {
+  background: rgba(231,76,60,0.16); color: #ff7675;
+  border: 1px solid rgba(231,76,60,0.35); border-radius: 8px;
+  padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
+}
+.toast {
+  position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%) translateY(20px);
+  background: #2b2f49; color: #fff; border: 1px solid rgba(246,201,39,0.5);
+  padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 700;
+  opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 90;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
 <div class="container">
-<!-- User header -->
-<div class="user-bar">
-<div class="avatar" id="avatarLetter">K</div>
-<div class="user-name" id="userName">Seven User</div>
-</div>
+  <!-- User header -->
+  <div class="user-bar">
+    <div class="user-left">
+      <div class="avatar" id="avatarLetter">K</div>
+      <div class="user-name" id="userName">Kasimov User</div>
+    </div>
+    <div class="pill-status">24/7 Tezkor</div>
+  </div>
 
-<!-- Balance card -->
-<div class="balance-card">
-<div class="balance-left">
-<span>💳</span>
-<span id="balanceText">0 UZS</span>
-</div>
-<button class="btn-yellow" onclick="openTopup()">+ To'ldirish</button>
-</div>
+  <!-- Balance card -->
+  <div class="balance-card">
+    <div class="balance-left">
+      <span>💳</span>
+      <span id="balanceText">0 UZS</span>
+    </div>
+    <button class="btn-yellow" onclick="openTopup()">+ To'ldirish</button>
+  </div>
 
-<!-- PAGE 1: BOSH SAHIFA -->
-<section class="page active" id="page-home">
-<div class="hero">
-<div class="hero-badge">Seven Up • RASMIY DO‘KON</div>
-<div class="hero-bottom">
-<div>
-<div class="hero-title">PUBG MOBILE UC</div>
-<div class="hero-sub">ID orqali tezkor yuklash</div>
-</div>
-<button class="btn-yellow" onclick="openOrder('PUBG MOBILE (Kasimov UC)')">Sotib olish</button>
-</div>
-</div>
+  <!-- PAGE 1: BOSH SAHIFA -->
+  <section class="page active" id="page-home">
+    <div class="hero">
+      <div class="hero-badge">KASIMOV UC • VALYUTA: UC</div>
+      <div class="hero-bottom">
+        <div>
+          <div class="hero-title">PUBG MOBILE UC</div>
+          <div class="hero-sub">ID orqali tezkor yuklash • Valyuta: UC</div>
+        </div>
+        <button class="btn-yellow" onclick="openOrder('pubg')">Sotib olish</button>
+      </div>
+    </div>
 
-<div class="section-title">Boshqa o‘yinlar</div>
-<div class="grid">
-<div class="game-card" onclick="openOrder('Free Fire')">
-<div class="game-thumb" style="background:linear-gradient(135deg,#0f2027,#2c5364);">FF</div>
-<div class="game-name">FREE FIRE</div>
-</div>
-<div class="game-card" onclick="openOrder('Telegram Stars')">
-<div class="game-thumb" style="background:#2AABEE;">TG</div>
-<div class="game-name">TELEGRAM</div>
-</div>
-<div class="game-card" onclick="openOrder('Mobile Legends')">
-<div class="game-thumb" style="background:linear-gradient(135deg,#373b44,#4286f4);">MLBB</div>
-<div class="game-name">MOBILE LEGENDS</div>
-</div>
-<div class="game-card" onclick="openOrder('Steam Wallet')">
-<div class="game-thumb" style="background:linear-gradient(135deg,#1b2838,#2a475e);">STEAM</div>
-<div class="game-name">STEAM</div>
-</div>
-<div class="game-card" onclick="openOrder('Roblox')">
-<div class="game-thumb" style="background:#111;">RBLX</div>
-<div class="game-name">ROBLOX</div>
-</div>
-<div class="game-card" onclick="openOrder('Standoff 2')">
-<div class="game-thumb" style="background:linear-gradient(135deg,#3b2f2f,#8b5a2b);">SO2</div>
-<div class="game-name">STANDOFF 2</div>
-</div>
-</div>
-</section>
+    <div class="section-title">Boshqa o‘yinlar va valyutalar</div>
+    <div class="grid">
+      <div class="game-card" onclick="openOrder('freefire')">
+        <div class="game-thumb"><img src="freefire.webp" alt="Free Fire" /></div>
+        <div class="game-name">FREE FIRE</div>
+        <div class="game-curr">Diamonds</div>
+      </div>
+      <div class="game-card" onclick="openOrder('telegram')">
+        <div class="game-thumb"><img src="stars.jpg" alt="Telegram Stars" /></div>
+        <div class="game-name">TELEGRAM</div>
+        <div class="game-curr">Stars</div>
+      </div>
+      <div class="game-card" onclick="openOrder('mlbb')">
+        <div class="game-thumb"><img src="mobile.jpg" alt="Mobile Legends" /></div>
+        <div class="game-name">MOBILE LEGENDS</div>
+        <div class="game-curr">Diamonds</div>
+      </div>
+      <div class="game-card" onclick="openOrder('steam')">
+        <div class="game-thumb"><img src="steam.jpg" alt="Steam Wallet" /></div>
+        <div class="game-name">STEAM</div>
+        <div class="game-curr">USD Wallet</div>
+      </div>
+      <div class="game-card" onclick="openOrder('roblox')">
+        <div class="game-thumb"><img src="roblox.jpg" alt="Roblox" /></div>
+        <div class="game-name">ROBLOX</div>
+        <div class="game-curr">Robux</div>
+      </div>
+      <div class="game-card" onclick="openOrder('standoff')">
+        <div class="game-thumb"><img src="standoff.jfif" alt="Standoff 2" /></div>
+        <div class="game-name">STANDOFF 2</div>
+        <div class="game-curr">Gold</div>
+      </div>
+    </div>
+  </section>
 
-<!-- PAGE 2: BALANS -->
-<section class="page" id="page-balance">
-<div class="panel">
-<h3>Balansni to‘ldirish</h3>
-<input class="input" type="number" id="topupAmount" placeholder="Summa (masalan: 50000)" min="1000" step="1000" />
-<button class="btn-yellow" style="width:100%" onclick="addBalance()">Hisobga qo‘shish (Demo)</button>
-<p class="muted" style="margin-top:8px;">
-Haqiqiy Click/Payme to‘lovi uchun backend webhook orqali balansni yangilang.
-</p>
-</div>
-</section>
+  <!-- PAGE 2: BALANS -->
+  <section class="page" id="page-balance">
+    <div class="panel">
+      <h3>Balansni to‘ldirish (UZS)</h3>
+      <div class="quick-amounts">
+        <button class="chip" onclick="setAmount(10000)">10k</button>
+        <button class="chip" onclick="setAmount(50000)">50k</button>
+        <button class="chip" onclick="setAmount(100000)">100k</button>
+        <button class="chip" onclick="setAmount(250000)">250k</button>
+      </div>
+      <input class="input" type="number" id="topupAmount" placeholder="Summa (masalan: 50000)" min="1000" step="1000" />
+      <button class="btn-yellow" style="width:100%" onclick="addBalance()">Hisobga qo‘shish (Demo)</button>
+      <p class="muted" style="margin-top:8px;">
+        Haqiqiy Click/Payme to‘lovi uchun backend webhook orqali balansni yangilang.
+      </p>
+    </div>
+  </section>
 
-<!-- PAGE 3: TARIX -->
-<section class="page" id="page-history">
-<div class="panel">
-<h3>Buyurtmalar tarixi</h3>
-<div id="historyList" class="muted">Hozircha buyurtmalar yo‘q.</div>
-</div>
-</section>
+  <!-- PAGE 3: TARIX -->
+  <section class="page" id="page-history">
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Buyurtmalar tarixi</h3>
+        <button class="btn-danger-sm" onclick="clearHistory()">Tozalash</button>
+      </div>
+      <div id="historyList" class="muted">Hozircha buyurtmalar yo‘q.</div>
+    </div>
+  </section>
 
-<!-- PAGE 4: PROFIL -->
-<section class="page" id="page-profile">
-<div class="panel">
-<h3>Profil</h3>
-<div class="muted" id="profileInfo">Telegram ID: aniqlanmagan</div>
-</div>
-</section>
+  <!-- PAGE 4: PROFIL -->
+  <section class="page" id="page-profile">
+    <div class="panel">
+      <h3>Kasimov UC Profil</h3>
+      <div class="profile-banner">
+        <img src="pppub.jfif" alt="Kasimov UC" />
+        <div>
+          <div style="font-weight:800;" id="profileName">Kasimov User</div>
+          <div class="muted" id="profileInfo">Telegram ID: aniqlanmagan</div>
+        </div>
+      </div>
+      <div class="muted" id="profileStats">Jami buyurtmalar: 0 ta</div>
+    </div>
+  </section>
 </div>
 
 <!-- Order Modal -->
 <div class="modal-backdrop" id="orderModal">
-<div class="modal">
-<h3 id="modalTitle" style="margin:0 0 10px;">Buyurtma berish</h3>
-<input class="input" type="text" id="playerId" placeholder="Player ID / Nickname kiriting" />
-<div class="packages" id="packagesBox"></div>
-<div class="row">
-<button class="btn-secondary" style="flex:1" onclick="closeOrder()">Yopish</button>
-<button class="btn-yellow" style="flex:2" onclick="submitOrder()">Buyurtma yuborish</button>
-</div>
-</div>
+  <div class="modal">
+    <div class="modal-header">
+      <img class="modal-thumb" id="modalThumb" src="pppub.jfif" alt="" />
+      <div>
+        <h3 id="modalTitle" style="margin:0;">Buyurtma berish</h3>
+        <div class="muted" id="modalSubtitle">Valyuta: UC</div>
+      </div>
+    </div>
+    <input class="input" type="text" id="playerId" placeholder="Player ID / Username kiriting" />
+    <div class="packages" id="packagesBox"></div>
+    <div class="row">
+      <button class="btn-secondary" style="flex:1" onclick="closeOrder()">Yopish</button>
+      <button class="btn-yellow" style="flex:2" onclick="submitOrder()">Buyurtma yuborish</button>
+    </div>
+  </div>
 </div>
 
 <!-- Bottom Navigation -->
 <nav class="bottom-nav">
-<button class="nav-btn active" data-page="home" onclick="switchPage('home', this)">🏠 Bosh sahifa</button>
-<button class="nav-btn" data-page="balance" onclick="switchPage('balance', this)">💳 Balans</button>
-<button class="nav-btn" data-page="history" onclick="switchPage('history', this)">🕒 Tarix</button>
-<button class="nav-btn" data-page="profile" onclick="switchPage('profile', this)">👤 Profil</button>
+  <button class="nav-btn active" data-page="home" onclick="switchPage('home', this)">🏠 Bosh sahifa</button>
+  <button class="nav-btn" data-page="balance" onclick="switchPage('balance', this)">💳 Balans</button>
+  <button class="nav-btn" data-page="history" onclick="switchPage('history', this)">🕒 Tarix</button>
+  <button class="nav-btn" data-page="profile" onclick="switchPage('profile', this)">👤 Profil</button>
 </nav>
+
+<div class="toast" id="toast"></div>
 
 <script>
 const tg = window.Telegram?.WebApp;
 if (tg) {
-tg.ready();
-tg.expand();
+  tg.ready();
+  tg.expand();
+  if (tg.themeParams?.bg_color) {
+    document.documentElement.style.setProperty('--bg', tg.themeParams.bg_color);
+  }
 }
 
-const PACKAGES = [
-{ label: '60 UC', price: 14000 },
-{ label: '180 UC', price: 42000 },
-{ label: '325 UC', price: 72000 },
-{ label: '660 UC', price: 142000 },
-];
+const GAMES = {
+  pubg: {
+    name: 'PUBG MOBILE',
+    currency: 'UC',
+    img: 'pppub.jfif',
+    placeholder: 'PUBG Player ID (masalan: 5123456789)',
+    packages: [
+      { amount: 60, price: 14000 },
+      { amount: 180, price: 42000 },
+      { amount: 325, price: 72000 },
+      { amount: 660, price: 142000 },
+    ]
+  },
+  freefire: {
+    name: 'Free Fire',
+    currency: 'Diamonds',
+    img: 'freefire.webp',
+    placeholder: 'Free Fire UID kiriting',
+    packages: [
+      { amount: 100, price: 15000 },
+      { amount: 310, price: 45000 },
+      { amount: 520, price: 74000 },
+      { amount: 1060, price: 148000 },
+    ]
+  },
+  telegram: {
+    name: 'Telegram',
+    currency: 'Stars',
+    img: 'stars.jpg',
+    placeholder: '@username kiriting',
+    packages: [
+      { amount: 50, price: 13000 },
+      { amount: 100, price: 25000 },
+      { amount: 250, price: 62000 },
+      { amount: 500, price: 122000 },
+    ]
+  },
+  mlbb: {
+    name: 'Mobile Legends',
+    currency: 'Diamonds',
+    img: 'mobile.jpg',
+    placeholder: 'User ID (Zone ID) kiriting',
+    packages: [
+      { amount: 86, price: 19000 },
+      { amount: 172, price: 38000 },
+      { amount: 257, price: 56000 },
+      { amount: 706, price: 152000 },
+    ]
+  },
+  steam: {
+    name: 'Steam',
+    currency: 'USD Wallet',
+    img: 'steam.jpg',
+    placeholder: 'Steam Login / Email kiriting',
+    packages: [
+      { amount: '$5', price: 72000 },
+      { amount: '$10', price: 142000 },
+      { amount: '$20', price: 282000 },
+      { amount: '$50', price: 700000 },
+    ]
+  },
+  roblox: {
+    name: 'Roblox',
+    currency: 'Robux',
+    img: 'roblox.jpg',
+    placeholder: 'Roblox Username kiriting',
+    packages: [
+      { amount: 80, price: 18000 },
+      { amount: 400, price: 82000 },
+      { amount: 800, price: 158000 },
+      { amount: 1700, price: 325000 },
+    ]
+  },
+  standoff: {
+    name: 'Standoff 2',
+    currency: 'Gold',
+    img: 'standoff.jfif',
+    placeholder: 'Standoff 2 ID kiriting',
+    packages: [
+      { amount: 100, price: 24000 },
+      { amount: 500, price: 112000 },
+      { amount: 1000, price: 218000 },
+      { amount: 3000, price: 630000 },
+    ]
+  }
+};
 
 let state = JSON.parse(localStorage.getItem('kasimov_uc_state') || 'null') || {
-balance: 0,
-history: []
+  balance: 0,
+  history: []
 };
-let selectedGame = 'PUBG MOBILE (Kasimov UC)';
-let selectedPkg = PACKAGES[0];
+let selectedGameKey = 'pubg';
+let selectedPkg = GAMES.pubg.packages[0];
+
+function formatPkg(game, pkg) {
+  if (game.currency === 'USD Wallet') return `${pkg.amount} USD Wallet`;
+  return `${pkg.amount} ${game.currency}`;
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
 
 function saveState() {
-localStorage.setItem('kasimov_uc_state', JSON.stringify(state));
-renderAll();
+  localStorage.setItem('kasimov_uc_state', JSON.stringify(state));
+  renderAll();
 }
 
 function initUser() {
-const user = tg?.initDataUnsafe?.user;
-const name = user ? [user.first_name, user.last_name].filter(Boolean).join(' ') : 'Kasimov User';
-document.getElementById('userName').textContent = name;
-document.getElementById('avatarLetter').textContent = (name[0] || 'K').toUpperCase();
-document.getElementById('profileInfo').textContent =
-`Ism: ${name} | Telegram ID: ${user?.id || 'Brauzer rejimi'}`;
+  const user = tg?.initDataUnsafe?.user;
+  const name = user ? [user.first_name, user.last_name].filter(Boolean).join(' ') : 'Kasimov User';
+  document.getElementById('userName').textContent = name;
+  document.getElementById('profileName').textContent = name;
+  document.getElementById('avatarLetter').textContent = (name[0] || 'K').toUpperCase();
+  document.getElementById('profileInfo').textContent = `Telegram ID: ${user?.id || 'Brauzer rejimi'}`;
 }
 
 function renderAll() {
-document.getElementById('balanceText').textContent = `${state.balance.toLocaleString('uz-UZ')} UZS`;
-const list = document.getElementById('historyList');
-if (!state.history.length) {
-list.innerHTML = '<div class="muted">Hozircha buyurtmalar yo‘q.</div>';
-return;
-}
-list.innerHTML = state.history.map(item => `
-<div class="history-item">
-<div>
-<strong>${item.game}</strong> — ${item.pkg}<br/>
-<span class="muted">ID: ${item.playerId} • ${item.date}</span>
-</div>
-<div>${item.price.toLocaleString('uz-UZ')} UZS</div>
-</div>
-`).join('');
+  document.getElementById('balanceText').textContent = `${state.balance.toLocaleString('uz-UZ')} UZS`;
+  document.getElementById('profileStats').textContent = `Jami buyurtmalar: ${state.history.length} ta`;
+
+  const list = document.getElementById('historyList');
+  if (!state.history.length) {
+    list.innerHTML = '<div class="muted">Hozircha buyurtmalar yo‘q.</div>';
+    return;
+  }
+  list.innerHTML = state.history.map(item => {
+    const thumb = GAMES[item.gameKey]?.img || 'pppub.jfif';
+    return `
+      <div class="history-item">
+        <img class="history-thumb" src="${thumb}" alt="${item.game}" />
+        <div style="flex:1; min-width:0;">
+          <strong>${item.game}</strong> — ${item.pkgLabel} <span class="muted">(${item.currency})</span><br/>
+          <span class="muted">ID: ${item.playerId} • ${item.date}</span>
+        </div>
+        <div style="font-weight:800; color:var(--accent); white-space:nowrap;">
+          -${item.price.toLocaleString('uz-UZ')} UZS
+        </div>
+      </div>
+    `;
+  }).join('');
 }
 
 function switchPage(page, btn) {
-document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-document.getElementById(`page-${page}`).classList.add('active');
-document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-btn.classList.add('active');
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(`page-${page}`).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
 }
 
 function openTopup() {
-const btn = document.querySelector('.nav-btn[data-page="balance"]');
-switchPage('balance', btn);
+  const btn = document.querySelector('.nav-btn[data-page="balance"]');
+  switchPage('balance', btn);
+}
+
+function setAmount(val) {
+  document.getElementById('topupAmount').value = val;
 }
 
 function addBalance() {
-const amount = Number(document.getElementById('topupAmount').value);
-if (!amount || amount < 1000) {
-alert('Kamida 1 000 UZS kiriting.');
-return;
-}
-state.balance += amount;
-document.getElementById('topupAmount').value = '';
-saveState();
-alert('Balans yangilandi.');
+  const amount = Number(document.getElementById('topupAmount').value);
+  if (!amount || amount < 1000) {
+    showToast('Kamida 1 000 UZS kiriting.');
+    return;
+  }
+  state.balance += amount;
+  document.getElementById('topupAmount').value = '';
+  saveState();
+  showToast('Balans yangilandi!');
 }
 
-function openOrder(game) {
-selectedGame = game;
-selectedPkg = PACKAGES[0];
-document.getElementById('modalTitle').textContent = `${game} — Paket tanlang`;
-const box = document.getElementById('packagesBox');
-box.innerHTML = PACKAGES.map((p, idx) => `
-<div class="pkg ${idx === 0 ? 'active' : ''}" onclick="selectPkg(${idx}, this)">
-<div class="pkg-uc">${p.label}</div>
-<div class="pkg-price">${p.price.toLocaleString('uz-UZ')} UZS</div>
-</div>
-`).join('');
-document.getElementById('orderModal').classList.add('open');
+function clearHistory() {
+  if (!state.history.length) return;
+  state.history = [];
+  saveState();
+  showToast('Tarix tozalandi.');
+}
+
+function openOrder(gameKey) {
+  const game = GAMES[gameKey] || GAMES.pubg;
+  selectedGameKey = gameKey;
+  selectedPkg = game.packages[0];
+
+  document.getElementById('modalThumb').src = game.img;
+  document.getElementById('modalTitle').textContent = game.name;
+  document.getElementById('modalSubtitle').textContent = `Valyuta: ${game.currency}`;
+  document.getElementById('playerId').placeholder = game.placeholder;
+
+  const box = document.getElementById('packagesBox');
+  box.innerHTML = game.packages.map((p, idx) => `
+    <div class="pkg ${idx === 0 ? 'active' : ''}" onclick="selectPkg(${idx}, this)">
+      <div class="pkg-uc">${formatPkg(game, p)}</div>
+      <div class="pkg-price">${p.price.toLocaleString('uz-UZ')} UZS</div>
+    </div>
+  `).join('');
+  document.getElementById('orderModal').classList.add('open');
 }
 
 function selectPkg(idx, el) {
-selectedPkg = PACKAGES[idx];
-document.querySelectorAll('.pkg').forEach(p => p.classList.remove('active'));
-el.classList.add('active');
+  selectedPkg = GAMES[selectedGameKey].packages[idx];
+  document.querySelectorAll('.pkg').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
 }
 
 function closeOrder() {
-document.getElementById('orderModal').classList.remove('open');
+  document.getElementById('orderModal').classList.remove('open');
 }
 
 function submitOrder() {
-const playerId = document.getElementById('playerId').value.trim();
-if (!playerId) {
-alert('Player ID kiriting.');
-return;
-}
-if (state.balance < selectedPkg.price) {
-alert('Balans yetarli emas. Avval balansni to‘ldiring.');
-return;
+  const playerId = document.getElementById('playerId').value.trim();
+  if (!playerId) {
+    showToast('Player ID / Username kiriting.');
+    return;
+  }
+  if (state.balance < selectedPkg.price) {
+    showToast('Balans yetarli emas.');
+    return;
+  }
+
+  const game = GAMES[selectedGameKey];
+  const pkgLabel = formatPkg(game, selectedPkg);
+  state.balance -= selectedPkg.price;
+  const order = {
+    gameKey: selectedGameKey,
+    game: game.name,
+    currency: game.currency,
+    pkgLabel,
+    price: selectedPkg.price,
+    playerId,
+    date: new Date().toLocaleString('uz-UZ')
+  };
+  state.history.unshift(order);
+  saveState();
+
+  if (tg?.sendData) {
+    tg.sendData(JSON.stringify({ type: 'kasimov_uc_order', ...order }));
+  }
+  document.getElementById('playerId').value = '';
+  closeOrder();
+  showToast('Buyurtma qabul qilindi!');
 }
 
-state.balance -= selectedPkg.price;
-const order = {
-game: selectedGame,
-pkg: selectedPkg.label,
-price: selectedPkg.price,
-playerId,
-date: new Date().toLocaleString('uz-UZ')
-};
-state.history.unshift(order);
-saveState();
-
-if (tg?.sendData) {
-tg.sendData(JSON.stringify({ type: 'kasimov_uc_order', ...order }));
-}
-document.getElementById('playerId').value = '';
-closeOrder();
-alert('Buyurtma qabul qilindi!');
-}
+document.getElementById('orderModal').addEventListener('click', (e) => {
+  if (e.target.id === 'orderModal') closeOrder();
+});
 
 initUser();
 renderAll();
